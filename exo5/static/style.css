@@ -1,0 +1,74 @@
+// Actualiser le tableau
+function actualiser() {
+    getPersons();
+}
+
+// Récupérer les personnes depuis Flask
+function getPersons() {
+    fetch("/api/persons")
+        .then(function (reponse) {
+            if (!reponse.ok) {
+                throw new Error("Erreur lors du chargement");
+            }
+            return reponse.json();
+        })
+        .then(function (persons) {
+            doAfficherPersons(persons);
+        })
+        .catch(function (erreur) {
+            afficherErreur("Impossible de charger les données depuis Flask.");
+            console.log(erreur);
+        });
+}
+
+// Afficher les personnes dans le tableau
+function doAfficherPersons(persons) {
+
+    var corps = document.getElementById("corpsTableau");
+    var total = 0;
+
+    // Vider le tableau avant de le remplir
+    corps.innerHTML = "";
+
+    persons.forEach(function (personne) {
+
+        var ligne = document.createElement("tr");
+
+        var valeurs = [
+            personne.id,
+            personne.nom,
+            personne.prenom,
+            personne.points
+        ];
+
+        valeurs.forEach(function (valeur) {
+            var cellule = document.createElement("td");
+            cellule.textContent = valeur;
+            ligne.appendChild(cellule);
+        });
+
+        corps.appendChild(ligne);
+
+        total += Number(personne.points) || 0;
+    });
+
+    document.getElementById("nbLignes").textContent =
+        persons.length + " ligne(s)";
+
+    document.getElementById("totalPoints").textContent =
+        "Total point(s)= " + total;
+
+    document.getElementById("erreur").hidden = true;
+}
+
+// Afficher une erreur
+function afficherErreur(message) {
+    var zone = document.getElementById("erreur");
+    zone.textContent = message;
+    zone.hidden = false;
+}
+
+// Charger automatiquement les personnes à l'ouverture
+window.onload = function () {
+    getPersons();
+};

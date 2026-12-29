@@ -1,0 +1,117 @@
+
+/* ======================================
+   TP8 PRAVAN - STYLE DE L'APPLICATION
+   ====================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 25px;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+.container {
+    width: 95%;
+    margin: auto;
+}
+
+h2 {
+    color: #176b91;
+}
+
+h3 {
+    margin-top: 15px;
+}
+
+input {
+    padding: 6px;
+    margin: 5px;
+}
+
+button {
+    padding: 7px 12px;
+    margin: 4px;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+th {
+    background-color: #087da9;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    border: 1px solid #dddddd;
+    padding: 8px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.col_number {
+    width: 10%;
+    text-align: center;
+}
+
+.col_text {
+    width: 30%;
+}
+
+.col_chkbox {
+    text-align: center;
+    width: 5%;
+}
+
+.col_edit {
+    text-align: center;
+    width: 10%;
+}
+
+.pied {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    background-color: #eeeeee;
+}
+
+#container_btn {
+    text-align: right;
+    margin-top: 12px;
+}
+
+.btn-console {
+    background-color: #b58b16;
+    color: white;
+}
+
+.btn-del {
+    background-color: #d52b2b;
+    color: white;
+}
+
+.erreur {
+    color: red;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#edit_container {
+    background-color: #f1f5f7;
+    border: 1px solid #cccccc;
+    padding: 12px;
+    margin: 15px 0;
+}

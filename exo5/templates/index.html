@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion Persons</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="erreur" id="erreur" hidden></div>
+
+    <h2>Gestion des personnes</h2>
+
+    <table class="persons" id="tablePersons">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody id="corpsTableau"></tbody>
+    </table>
+
+    <div class="pied">
+        <span id="nbLignes">0 ligne(s)</span>
+        <span id="totalPoints">Total point(s)= 0</span>
+    </div>
+
+    <hr>
+
+    <h3>Ajouter une personne</h3>
+
+    <div class="saisie">
+        <label>Nom :</label>
+        <input type="text" id="valNom" placeholder="Nom">
+
+        <label>Prénom :</label>
+        <input type="text" id="valPrenom" placeholder="Prénom">
+
+        <label>Points :</label>
+        <input type="number" id="valPoints" placeholder="Points">
+
+        <button type="button" onclick="doNewData()">Ajouter</button>
+        <button type="button" onclick="actualiser()">Actualiser</button>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

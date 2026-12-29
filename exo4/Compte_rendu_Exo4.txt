@@ -1,0 +1,29 @@
+TP8 PRAVAN - EXERCICE 4
+Test du service Web REST
+
+Les tests ont été réalisés avec CMD et curl.
+
+1. GET
+Vérification de la récupération de la liste des personnes.
+Résultat : 200 OK.
+
+2. POST
+Création d'une nouvelle personne.
+Résultat : 201 Created.
+Identifiant retourné : 5.
+
+3. PUT
+Modification d'une personne existante.
+Résultat : 200 OK.
+
+4. DELETE
+Suppression d'une personne.
+Résultat : 204 No Content.
+
+5. GET FINAL
+Vérification de la liste après suppression.
+Résultat : les données ont été actualisées.
+
+Conclusion :
+Les opérations principales du service REST ont été testées
+avec succès.

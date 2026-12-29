@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des personnes - TP8 Exercice 6</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Gestion des personnes</h1>
+
+    <div id="error"></div>
+
+    <!-- Formulaire d'ajout -->
+    <section id="form_container">
+        <h2>Ajouter une personne</h2>
+
+        <form id="formAdd" onsubmit="return false;">
+
+            <label for="valNom">Nom</label>
+            <input type="text" id="valNom" name="nom" required>
+
+            <label for="valPrenom">Prénom</label>
+            <input type="text" id="valPrenom" name="prenom" required>
+
+            <label for="valPoints">Points</label>
+            <input type="number" id="valPoints" name="points" required>
+
+            <button type="button" onclick="doNewData()">
+                Ajouter
+            </button>
+
+            <button type="button" onclick="actualiser()">
+                Actualiser
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Formulaire de modification -->
+    <section id="edit_container" style="display:none;">
+
+        <h2>Modifier une personne</h2>
+
+        <input type="hidden" id="editId">
+
+        <label for="editNom">Nom</label>
+        <input type="text" id="editNom">
+
+        <label for="editPrenom">Prénom</label>
+        <input type="text" id="editPrenom">
+
+        <label for="editPoints">Points</label>
+        <input type="number" id="editPoints">
+
+        <button type="button" onclick="doEditData()">
+            Enregistrer les modifications
+        </button>
+
+        <button type="button" onclick="annulerEdit()">
+            Annuler
+        </button>
+
+    </section>
+
+    <!-- Tableau des personnes -->
+    <h2>Liste des personnes</h2>
+
+    <table id="tablePersons">
+        <thead>
+            <tr>
+                <th class="col_number">N°</th>
+                <th class="col_text">Nom</th>
+                <th class="col_text">Prénom</th>
+                <th class="col_number">Points</th>
+                <th class="col_chkbox">Select</th>
+                <th class="col_edit">Edit</th>
+            </tr>
+        </thead>
+
+        <tbody id="corpsTableau">
+        </tbody>
+    </table>
+
+    <p>
+        <span id="nbLignes">0</span> ligne(s)
+        Total point(s) = <span id="totalPoints">0</span>
+    </p>
+
+    <!-- Actions sur le tableau -->
+    <div id="actionsTableau">
+
+        <button type="button" onclick="consoleTableau()">
+            Console Tableau
+        </button>
+
+        <button type="button" onclick="deleteRow()">
+            Supprimer
+        </button>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
